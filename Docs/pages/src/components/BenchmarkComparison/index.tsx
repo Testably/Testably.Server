@@ -390,14 +390,20 @@ export default function BenchmarkComparison({baseline: baselineKey, rows, missin
   const [race, setRace] = useState(0);
   const [skippedRace, setSkippedRace] = useState<string>();
   useEffect(() => {
-    if (!resultRef.current) return undefined;
+    const element = resultRef.current;
+    if (!element) return undefined;
+    let hidden = false;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setInView(true);
-        observer.disconnect();
+        // Showing a hidden tab again restarts the CSS animations of the bars, so the race restarts with them.
+        if (hidden) setRace(r => r + 1);
+        hidden = false;
+      } else if (element.getClientRects().length === 0) {
+        hidden = true;
       }
     });
-    observer.observe(resultRef.current);
+    observer.observe(element);
     return () => observer.disconnect();
   }, []);
 
