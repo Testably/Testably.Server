@@ -15,7 +15,7 @@
 		<PackageVersion Include="TUnit.Engine" Version="1.90.3"/>
 		<PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0"/>
 		<PackageVersion Include="aweXpect" Version="4.3.0"/>
-		<PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15"/>
+		<PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16"/>
 		<PackageVersion Include="Mockolate" Version="4.2.0"/>
 	</ItemGroup>
 </Project>
